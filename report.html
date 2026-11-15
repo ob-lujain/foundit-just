@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Item - FoundIt</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-bg py-3">
+    <div class="container">
+      <a class="brand-name" href="index.html">Found<span>It</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav mx-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="items.html">Explore Items</a></li>
+          <li class="nav-item"><a class="nav-link active" href="report.html">Report an Item</a></li>
+          <li class="nav-item"><a class="nav-link" href="matches.html">Smart Matches</a></li>
+          <li class="nav-item"><a class="nav-link" href="my-reports.html">My Reports</a></li>
+        </ul>
+        <a href="report.html" class="btn btn-green btn-sm">Report Item</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5" style="max-width: 700px;">
+    <h1 class="main-heading mb-1">Report an Item</h1>
+    <p class="text-muted mb-4">Submit a lost or found item report for JUST students.</p>
+
+    <div id="successBox" class="alert alert-success d-none">
+      Report submitted successfully! <a href="my-reports.html" class="fw-bold">View My Reports</a>
+    </div>
+
+    <form id="reportForm" class="box-card p-4" onsubmit="addReport(event)">
+      <div class="mb-3">
+        <label class="form-label fw-bold">Report Type *</label>
+        <select id="rType" class="form-select" required>
+          <option value="Lost">I Lost an Item</option>
+          <option value="Found">I Found an Item</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Item Name *</label>
+        <input type="text" id="rName" class="form-control" placeholder="e.g., JUST Student ID, Backpack" required>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-bold">Category *</label>
+          <select id="rCat" class="form-select" required>
+            <option value="Electronics">Electronics</option>
+            <option value="Bags">Bags</option>
+            <option value="Keys & IDs">Keys &amp; IDs</option>
+            <option value="Books & Notes">Books &amp; Notes</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-bold">Color *</label>
+          <input type="text" id="rColor" class="form-control" placeholder="e.g., Black, Brown, Silver" required>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-7">
+          <label class="form-label fw-bold">JUST Campus Location *</label>
+          <select id="rLoc" class="form-select" required>
+            <option value="JUST Main Library">JUST Main Library</option>
+            <option value="IT Faculty (A-Building)">IT Faculty (A-Building)</option>
+            <option value="Engineering Halls (M)">Engineering Halls (M)</option>
+            <option value="Medical Halls (N)">Medical Halls (N)</option>
+            <option value="Classroom Complex (C)">Classroom Complex (C)</option>
+            <option value="JUST Bus Terminal">JUST Bus Terminal</option>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label fw-bold">Date *</label>
+          <input type="date" id="rDate" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Description *</label>
+        <textarea id="rDesc" rows="3" class="form-control" placeholder="Write item details..." required></textarea>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-bold">Choose Item Photo</label>
+        <select id="rImg" class="form-select">
+          <option value="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85">Backpack Photo</option>
+          <option value="images/ID.jpg">Student ID / Keys Photo</option>
+          <option value="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=85">Laptop / Electronics Photo</option>
+          <option value="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=85">Notebook Photo</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-green">Submit Report</button>
+      <a href="index.html" class="btn btn-light-outline ms-2">Cancel</a>
+    </form>
+  </div>
+
+  <footer class="footer-bg mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <div>
+        <a class="brand-name" href="index.html">Found<span>It</span></a>
+        <p class="text-muted small mb-0 mt-1">JUST Campus Lost &amp; Found — Saved locally in your browser.</p>
+      </div>
+      <div class="mt-3 mt-md-0 small fw-semibold">
+        <a href="index.html" class="text-dark text-decoration-none me-3">Home</a>
+        <a href="items.html" class="text-dark text-decoration-none me-3">Explore</a>
+        <a href="report.html" class="text-dark text-decoration-none me-3">Report</a>
+        <a href="matches.html" class="text-dark text-decoration-none me-3">Matches</a>
+        <a href="my-reports.html" class="text-dark text-decoration-none">My Reports</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function addReport(event) {
+      event.preventDefault();
+      var list = getData();
+
+      var newItem = {
+        id: Date.now(),
+        type: document.getElementById("rType").value,
+        name: document.getElementById("rName").value,
+        category: document.getElementById("rCat").value,
+        color: document.getElementById("rColor").value,
+        location: document.getElementById("rLoc").value,
+        date: document.getElementById("rDate").value,
+        desc: document.getElementById("rDesc").value,
+        image: document.getElementById("rImg").value,
+        status: "Active",
+        isMine: true
+      };
+
+      list.unshift(newItem);
+      saveData(list);
+
+      document.getElementById("reportForm").reset();
+      document.getElementById("successBox").classList.remove("d-none");
+    }
+  </script>
+</body>
+</html>
