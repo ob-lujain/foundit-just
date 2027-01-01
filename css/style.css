@@ -374,3 +374,25 @@ body {
     font-size: 0.9rem;
   }
 }
+.hero-visual {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+.hero-photo {
+  width: 100%;
+  border-radius: 24px;
+  border: 6px solid #fff;
+  box-shadow: 0 20px 40px rgba(31, 58, 46, 0.12);
+  display: block;
+  transition: transform 0.35s ease;
+}
+.hero-photo:hover {
+  transform: scale(1.02);
+}
+
+.auth { max-width: 520px; }
+.report-form { max-width: 800px; }
+.auth label, .report-form label { display: block; font-weight: 600; margin-bottom: 1rem; }
+.box-card { overflow-wrap: anywhere; }
+#preview { max-height: 220px; max-width: 100%; }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>No photo</title>
+  <rect width="200" height="200" fill="#ECE8DD"/>
+  <g fill="none" stroke="#2C4A3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="65" y="72" width="70" height="56" rx="7"/>
+    <circle cx="114" cy="88" r="5"/>
+    <path d="M65 117l21-21 19 19 12-12 18 18"/>
+  </g>
+</svg>
