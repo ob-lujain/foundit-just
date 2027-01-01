@@ -1,0 +1,46 @@
+# Local settings and secrets
+.env*
+*.ini
+.htpasswd
+.htaccess
+*.pem
+*.key
+*.pfx
+*.local.*
+config/
+config.php
+db.local.php
+*credentials*
+*secret*
+*.conf
+.user.ini
+
+# Runtime files and private data
+uploads/
+found_it_photos/
+*.sql*
+!database/schema.sql
+*.dump
+*.sqlite*
+*.csv
+*.log
+logs/
+error_log
+tmp/
+temp/
+*.tmp
+sess_*
+
+# Local copies and editor files
+backup*/
+*.bak
+*.old
+*.orig
+*.zip
+*.7z
+*.gz
+*~
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
